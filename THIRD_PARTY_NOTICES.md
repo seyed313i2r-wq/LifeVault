@@ -23,6 +23,15 @@ LifeVault maintains a strict **100% FOSS, F-Droid-compliant** dependency policy.
 | `flutter_secure_storage` | Android Keystore / EncryptedSharedPreferences convenience wrapper | BSD-3-Clause |
 | `flutter_lints` | Static analysis lints (dev dependency) | BSD-3-Clause |
 
+## Web / PWA (`apps/web`) Direct Dependencies
+
+| Package | Purpose | License |
+|---|---|---|
+| `react` / `react-dom` | UI framework & DOM renderer | MIT |
+| `hash-wasm` | WebAssembly Argon2id key derivation | MIT |
+| `lucide-react` | Vector icon set | ISC |
+| `vite` / `vite-plugin-pwa` / `vitest` / `typescript` | Build, Workbox offline PWA, & testing (dev dependencies) | MIT / Apache-2.0 |
+
 ---
 
 *This registry is updated whenever new dependencies or assets are introduced in Android or Web/PWA.*

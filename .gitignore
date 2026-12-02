@@ -29,3 +29,9 @@ desktop.ini
 **/android/app/release/
 *.apk
 *.aab
+
+# Web/PWA Node & build artifacts
+**/node_modules/
+apps/web/dist/
+apps/web/dev-dist/
+*.tsbuildinfo
