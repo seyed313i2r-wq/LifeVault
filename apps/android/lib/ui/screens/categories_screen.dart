@@ -26,12 +26,12 @@ class CategoriesScreen extends ConsumerWidget {
         snapshot.documents.where((d) => !d.isArchived).toList();
 
     return GridView.builder(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
-        childAspectRatio: 1.25,
+        childAspectRatio: 1.18,
       ),
       itemCount: snapshot.categories.length,
       itemBuilder: (context, index) {
@@ -39,48 +39,58 @@ class CategoriesScreen extends ConsumerWidget {
         final count = activeDocs
             .where((d) => d.categoryId == category.categoryId)
             .length;
-        return Card(
-          child: InkWell(
+        return FadeSlideIn(
+          delayMs: index * 25,
+          child: ScaleTap(
             onTap: () => onSelectCategory(category.categoryId),
-            borderRadius: BorderRadius.circular(20),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: semantic.accentSoft,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      categoryIconFor(category.iconKey),
-                      color: scheme.primary,
-                      size: 22,
-                    ),
-                  ),
-                  Column(
+            child: Card(
+              child: InkWell(
+                onTap: () => onSelectCategory(category.categoryId),
+                borderRadius: BorderRadius.circular(20),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        category.localizedName(isPersian: vaultState.isPersian),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleSmall,
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: semantic.accentSoft,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          categoryIconFor(category.iconKey),
+                          color: scheme.primary,
+                          size: 22,
+                        ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        l10n.categoriesDocCount(count),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            category.localizedName(
+                                isPersian: vaultState.isPersian),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.categoriesDocCount(count),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
           ),

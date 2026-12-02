@@ -22,7 +22,7 @@ class SettingsScreen extends ConsumerWidget {
     final semantic = context.vaultColors;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 116),
       children: [
         Text(
           l10n.settingsSectionPreferences,
@@ -75,11 +75,13 @@ class SettingsScreen extends ConsumerWidget {
                     segments: [
                       ButtonSegment(
                         value: CalendarOrigin.jalali,
-                        label: Text(l10n.calendarJalali),
+                        label: Text(l10n.calendarJalali,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                       ButtonSegment(
                         value: CalendarOrigin.gregorian,
-                        label: Text(l10n.calendarGregorian),
+                        label: Text(l10n.calendarGregorian,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                     ],
                     selected: {vaultState.defaultCalendar},
@@ -100,15 +102,18 @@ class SettingsScreen extends ConsumerWidget {
                     segments: [
                       ButtonSegment(
                         value: AppThemePreference.system,
-                        label: Text(l10n.themeSystem),
+                        label: Text(l10n.themeSystem,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                       ButtonSegment(
                         value: AppThemePreference.light,
-                        label: Text(l10n.themeLight),
+                        label: Text(l10n.themeLight,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                       ButtonSegment(
                         value: AppThemePreference.dark,
-                        label: Text(l10n.themeDark),
+                        label: Text(l10n.themeDark,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                     ],
                     selected: {vaultState.themePreference},

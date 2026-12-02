@@ -13,25 +13,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appTitle => 'LifeVault';
 
   @override
-  String get appTagline => 'گاوصندوق شخصی، محلی و امن اسناد شما';
+  String get appTagline => 'فضای امن و آفلاین برای مدارک شخصی شما';
 
   @override
-  String get offlineBadge => '۱۰۰٪ آفلاین • رمزنگاری محلی';
+  String get offlineBadge => 'کاملاً آفلاین • محفوظ روی گوشی';
 
   @override
   String get languageLabel => 'زبان برنامه';
 
   @override
-  String get languagePersian => 'فارسی (Persian)';
+  String get languagePersian => 'فارسی';
 
   @override
-  String get languageEnglish => 'English (US)';
+  String get languageEnglish => 'English';
 
   @override
-  String get calendarLabel => 'گاه‌شمار ترجیحی';
+  String get calendarLabel => 'تقویم پیش‌فرض';
 
   @override
-  String get calendarJalali => 'هجری شمسی (جلالی)';
+  String get calendarJalali => 'شمسی';
 
   @override
   String get calendarGregorian => 'میلادی';
@@ -40,7 +40,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get themeLabel => 'ظاهر برنامه';
 
   @override
-  String get themeSystem => 'پیروی از سیستم';
+  String get themeSystem => 'خودکار';
 
   @override
   String get themeLight => 'روشن';
@@ -49,99 +49,98 @@ class AppLocalizationsFa extends AppLocalizations {
   String get themeDark => 'تیره';
 
   @override
-  String get onboardingTitle => 'مالکیت کامل اسناد مهم خود را در دست بگیرید';
+  String get onboardingTitle => 'مدارک مهم‌تان همیشه امن و دم دست';
 
   @override
   String get onboardingSubtitle =>
-      'رمزنگاری‌شده روی دستگاه شما؛ بدون سرور ابری، بدون ردیابی و با پشتیبانی کامل فارسی و انگلیسی.';
+      'همه مدارک شما بدون نیاز به اینترنت و سرور، فقط روی گوشی خودتان رمزگذاری و نگهداری می‌شوند؛ به زبان فارسی و انگلیسی.';
 
   @override
-  String get onboardingFeatureCryptoTitle => 'رمزنگاری قدرتمند محلی';
+  String get onboardingFeatureCryptoTitle => 'امنیت واقعی روی گوشی';
 
   @override
   String get onboardingFeatureCryptoDesc =>
-      'محافظت از تمام اسناد و یادداشت‌ها در حالت ذخیره با AES-256-GCM و Argon2id.';
+      'فایل‌ها و یادداشت‌های شما پیش از ذخیره قفل و رمزگذاری می‌شوند.';
 
   @override
-  String get onboardingFeatureBilingualTitle => 'سازگار با هر دو تقویم';
+  String get onboardingFeatureBilingualTitle => 'تقویم شمسی و میلادی';
 
   @override
   String get onboardingFeatureBilingualDesc =>
-      'پایش هم‌زمان تاریخ انقضای شمسی و میلادی بدون پیچیدگی.';
+      'تاریخ انقضای مدارک ایرانی و بین‌المللی را یکجا پیگیری کنید.';
 
   @override
-  String get onboardingFeatureOfflineTitle => 'همیشه در دسترس و آفلاین';
+  String get onboardingFeatureOfflineTitle =>
+      'همیشه در دسترس، حتی بدون اینترنت';
 
   @override
   String get onboardingFeatureOfflineDesc =>
-      'دسترسی فوری در فرودگاه، درمانگاه یا ادارات، حتی بدون اینترنت.';
+      'در فرودگاه، درمانگاه یا اداره، همیشه به مدارک خود دسترسی فوری دارید.';
 
   @override
-  String get onboardingGetStarted => 'ساخت گاوصندوق محلی';
+  String get onboardingGetStarted => 'ساخت گاوصندوق';
 
   @override
   String get createVaultTitle => 'ساخت گاوصندوق';
 
   @override
   String get createVaultSubtitle =>
-      'یک عبارت عبور قوی انتخاب کنید. LifeVault هیچ سروری ندارد و نمی‌تواند رمز فراموش‌شده را بازیابی کند.';
+      'یک رمز قوی انتخاب کنید. هیچ سروری وجود ندارد؛ پس اگر رمزتان را فراموش کنید، امکان بازیابی آن نخواهد بود.';
 
   @override
-  String get passphraseLabel => 'عبارت عبور اصلی';
+  String get passphraseLabel => 'رمز اصلی';
 
   @override
-  String get passphraseConfirmLabel => 'تکرار عبارت عبور';
+  String get passphraseConfirmLabel => 'تکرار رمز اصلی';
 
   @override
-  String get passphraseHint => 'حداقل ۸ نویسه (ترکیب واژه و عدد)';
+  String get passphraseHint => 'حداقل ۸ کاراکتر (ترکیب حروف و عدد)';
 
   @override
-  String get passphraseTooShort => 'حداقل ۸ نویسه وارد کنید.';
+  String get passphraseTooShort => 'رمز باید حداقل ۸ کاراکتر باشد.';
 
   @override
-  String get passphraseMismatch => 'عبارت‌های عبور یکسان نیستند.';
+  String get passphraseMismatch => 'رمزها با هم یکی نیستند.';
 
   @override
   String get zeroRecoveryAck =>
-      'می‌پذیرم که بازیابی ابری رمز وجود ندارد و مسئولیت نگهداری نسخه پشتیبان با من است.';
+      'می‌دانم اگر رمز را فراموش کنم قابل بازیابی نیست و باید از مدارکم نسخه پشتیبان نگه دارم.';
 
   @override
   String get zeroRecoveryRequired =>
-      'لطفاً برای ادامه، نبود بازیابی ابری را تأیید کنید.';
+      'برای ادامه، لطفاً متن بالا را تأیید کنید.';
 
   @override
-  String get createVaultButton => 'راه‌اندازی گاوصندوق رمزنگاری‌شده';
+  String get createVaultButton => 'ساخت و ورود به گاوصندوق';
 
   @override
-  String get creatingVaultStatus =>
-      'در حال مشتق‌سازی کلیدها و رمزنگاری گاوصندوق…';
+  String get creatingVaultStatus => 'در حال آماده‌سازی گاوصندوق…';
 
   @override
   String get unlockTitle => 'گاوصندوق قفل است';
 
   @override
   String get unlockSubtitle =>
-      'برای رمزگشایی گاوصندوق محلی خود، عبارت عبور اصلی را وارد کنید.';
+      'برای باز کردن مدارک، رمز اصلی خود را وارد کنید.';
 
   @override
-  String get unlockButton => 'بازگشایی گاوصندوق';
+  String get unlockButton => 'باز کردن گاوصندوق';
 
   @override
-  String get unlockBiometricButton => 'بازگشایی با اثر انگشت / چهره';
+  String get unlockBiometricButton => 'ورود با اثر انگشت یا چهره';
 
   @override
-  String get unlockWrongPassphrase =>
-      'عبارت عبور نادرست است. دوباره تلاش کنید.';
+  String get unlockWrongPassphrase => 'رمز اشتباه است. دوباره امتحان کنید.';
 
   @override
   String get biometricConvenienceNote =>
-      'احراز بیومتریک صرفاً برای بازگشایی سریع است؛ عبارت عبور اصلی همچنان کلید بنیادین شماست.';
+      'اثر انگشت یا چهره فقط برای ورود سریع‌تر است؛ رمز اصلی همیشه کلید اصلی شماست.';
 
   @override
-  String get navDashboard => 'پیشخوان';
+  String get navDashboard => 'خانه';
 
   @override
-  String get navLibrary => 'کتابخانه';
+  String get navLibrary => 'مدارک';
 
   @override
   String get navCategories => 'دسته‌ها';
@@ -150,50 +149,50 @@ class AppLocalizationsFa extends AppLocalizations {
   String get navSettings => 'تنظیمات';
 
   @override
-  String get importDocumentAction => 'افزودن سند';
+  String get importDocumentAction => 'افزودن مدرک';
 
   @override
-  String get dashboardGreeting => 'گاوصندوق شخصی';
+  String get dashboardGreeting => 'مدارک من';
 
   @override
   String dashboardProtectedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count سند رمزنگاری‌شده',
-      one: '۱ سند رمزنگاری‌شده',
-      zero: 'هنوز سندی ثبت نشده است',
+      other: '$count مدرک ذخیره و قفل شده',
+      one: '۱ مدرک ذخیره و قفل شده',
+      zero: 'هنوز مدرکی اضافه نکرده‌اید',
     );
     return '$_temp0';
   }
 
   @override
-  String get dashboardExpiringSoon => 'نزدیک به انقضا';
+  String get dashboardExpiringSoon => 'نزدیک انقضا';
 
   @override
-  String get dashboardPinnedDocs => 'دسترسی سریع سنجاق‌شده';
+  String get dashboardPinnedDocs => 'مدارک مهم (سنجاق‌شده)';
 
   @override
-  String get dashboardRecentDocs => 'آخرین اسناد ثبت‌شده';
+  String get dashboardRecentDocs => 'آخرین مدارک';
 
   @override
-  String get dashboardQuickImport => 'افزودن سند جدید';
+  String get dashboardQuickImport => 'افزودن مدرک جدید';
 
   @override
-  String get dashboardNoExpiring => 'هیچ سندی طی ۶۰ روز آینده منقضی نمی‌شود.';
+  String get dashboardNoExpiring => 'تا ۶۰ روز آینده هیچ مدرکی منقضی نمی‌شود.';
 
   @override
   String get dashboardEmptyTitle => 'گاوصندوق شما آماده است';
 
   @override
   String get dashboardEmptySubtitle =>
-      'گذرنامه، کارت ملی، بیمه‌نامه یا مدارک پزشکی خود را به‌صورت آفلاین و امن ذخیره کنید.';
+      'کارت ملی، گذرنامه، بیمه‌نامه یا آزمایش‌های پزشکی خود را برای دسترسی سریع و آفلاین اضافه کنید.';
 
   @override
-  String get loadDemoSampleAction => 'افزودن اسناد نمونه دوزبانه';
+  String get loadDemoSampleAction => 'افزودن چند مدرک نمونه';
 
   @override
-  String get librarySearchHint => 'جست‌وجو در عنوان، کد، برچسب، یادداشت…';
+  String get librarySearchHint => 'جست‌وجوی نام، شماره مدرک، برچسب…';
 
   @override
   String get libraryFilterAll => 'همه';
@@ -202,13 +201,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get libraryFilterPinned => 'سنجاق‌شده';
 
   @override
-  String get libraryFilterExpiring => 'در شرف انقضا';
+  String get libraryFilterExpiring => 'نزدیک انقضا';
 
   @override
   String get libraryFilterArchived => 'بایگانی';
 
   @override
-  String get libraryEmptyResults => 'سندی با این مشخصات یافت نشد.';
+  String get libraryEmptyResults => 'هیچ مدرکی پیدا نشد.';
 
   @override
   String get categoriesTitle => 'دسته‌بندی‌ها';
@@ -218,22 +217,21 @@ class AppLocalizationsFa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count سند',
-      one: '۱ سند',
-      zero: 'خالی',
+      other: '$count مدرک',
+      one: '۱ مدرک',
+      zero: 'بدون مدرک',
     );
     return '$_temp0';
   }
 
   @override
-  String get importSheetTitle => 'افزودن سند جدید';
+  String get importSheetTitle => 'مدرک جدید';
 
   @override
-  String get importPickFileButton => 'انتخاب فایل PDF یا تصویر';
+  String get importPickFileButton => 'انتخاب فایل PDF یا عکس';
 
   @override
-  String get importNoFileSelected =>
-      'هنوز فایلی انتخاب نشده (فقط فراداده یا پیوست فایل)';
+  String get importNoFileSelected => 'فایلی انتخاب نشده (اختیاری)';
 
   @override
   String importFileSelected(String fileName, String sizeLabel) {
@@ -241,34 +239,34 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get fieldTitle => 'عنوان سند';
+  String get fieldTitle => 'نام مدرک';
 
   @override
-  String get fieldTitleRequired => 'لطفاً عنوان سند را وارد کنید.';
+  String get fieldTitleRequired => 'لطفاً نام مدرک را بنویسید.';
 
   @override
   String get fieldCategory => 'دسته‌بندی';
 
   @override
-  String get fieldOwner => 'شخص / مالک';
+  String get fieldOwner => 'متعلق به';
 
   @override
-  String get fieldReferenceNumber => 'شماره سند / مرجع';
+  String get fieldReferenceNumber => 'شماره مدرک';
 
   @override
   String get fieldExpiryDate => 'تاریخ انقضا';
 
   @override
-  String get fieldCalendarSystem => 'تقویم تاریخ';
+  String get fieldCalendarSystem => 'نوع تقویم';
 
   @override
   String get fieldNoExpiry => 'بدون تاریخ انقضا';
 
   @override
-  String get fieldPickExpiry => 'تنظیم تاریخ انقضا';
+  String get fieldPickExpiry => 'انتخاب تاریخ';
 
   @override
-  String get fieldClearExpiry => 'پاک‌کردن';
+  String get fieldClearExpiry => 'پاک کردن';
 
   @override
   String get fieldTags => 'برچسب‌ها (با ویرگول جدا کنید)';
@@ -277,17 +275,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get fieldNotes => 'یادداشت';
 
   @override
-  String get fieldPinDocument => 'سنجاق در پیشخوان';
+  String get fieldPinDocument => 'نمایش در صفحه اول (سنجاق)';
 
   @override
-  String get saveDocumentButton => 'رمزنگاری و ذخیره';
+  String get saveDocumentButton => 'ذخیره امن';
 
   @override
-  String get savingDocumentStatus =>
-      'در حال رمزنگاری پیوست و به‌روزرسانی نمایه…';
+  String get savingDocumentStatus => 'در حال قفل‌گذاری و ذخیره…';
 
   @override
-  String get detailReferenceCopied => 'شماره مرجع در حافظه کپی شد';
+  String get detailReferenceCopied => 'شماره مدرک کپی شد';
 
   @override
   String detailExpiresInDays(int days) {
@@ -313,25 +310,25 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get detailAttachmentLabel => 'پیوست رمزنگاری‌شده';
+  String get detailAttachmentLabel => 'فایل پیوست';
 
   @override
-  String get detailVerifyIntegrity => 'راستی‌آزمایی یکپارچگی فایل رمزنگاری‌شده';
+  String get detailVerifyIntegrity => 'بررسی سلامت فایل';
 
   @override
   String detailIntegrityOk(int bytes) {
-    return 'اصالت AES-256-GCM و SHA-256 تأیید شد ($bytes بایت)';
+    return 'فایل سالم و دست‌نخورده است ($bytes بایت)';
   }
 
   @override
-  String get detailDeleteDocument => 'حذف سند';
+  String get detailDeleteDocument => 'حذف مدرک';
 
   @override
-  String get detailDeleteConfirmTitle => 'حذف دائمی سند؟';
+  String get detailDeleteConfirmTitle => 'مدرک حذف شود؟';
 
   @override
   String get detailDeleteConfirmBody =>
-      'فراداده‌ها و پیوست رمزنگاری‌شده این سند به‌طور کامل پاک خواهند شد.';
+      'این مدرک و فایل پیوست آن برای همیشه پاک می‌شوند.';
 
   @override
   String get cancelAction => 'انصراف';
@@ -346,57 +343,57 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsSectionPreferences => 'زبان، تقویم و ظاهر';
 
   @override
-  String get settingsSectionSecurity => 'امنیت و حریم خصوصی';
+  String get settingsSectionSecurity => 'امنیت و قفل';
 
   @override
-  String get settingsFlagSecure => 'جلوگیری از اسکرین‌شات و پیش‌نمایش برنامه';
+  String get settingsFlagSecure => 'ممنوعیت اسکرین‌شات';
 
   @override
   String get settingsFlagSecureDesc =>
-      'فعال‌سازی FLAG_SECURE اندروید در تمام صفحات گاوصندوق.';
+      'جلوگیری از گرفتن اسکرین‌شات و نمایش محتوا در فهرست برنامه‌های باز.';
 
   @override
-  String get settingsBiometricToggle => 'بازگشایی سریع با بیومتریک';
+  String get settingsBiometricToggle => 'ورود سریع با اثر انگشت یا چهره';
 
   @override
   String get settingsBiometricUnavailable =>
-      'احراز هویت بیومتریک در این دستگاه در دسترس نیست.';
+      'اثر انگشت یا تشخیص چهره روی این دستگاه فعال نیست.';
 
   @override
-  String get settingsLockNow => 'قفل فوری گاوصندوق';
+  String get settingsLockNow => 'قفل کردن گاوصندوق';
 
   @override
-  String get settingsSectionVaultInfo => 'معماری و وضعیت گاوصندوق';
+  String get settingsSectionVaultInfo => 'اطلاعات امنیتی';
 
   @override
   String settingsCryptoSummary(int mKib, int tIters) {
-    return 'پوشش امنیتی: Argon2id ($mKib KiB, t=$tIters) + HKDF-SHA-256 + AES-256-GCM';
+    return 'استاندارد قفل: Argon2id ($mKib KiB, t=$tIters) + AES-256-GCM';
   }
 
   @override
   String get settingsOfflineSummary =>
-      'صفر مجوز شبکه • ذخیره‌سازی رمزنگاری‌شده محلی';
+      'بدون دسترسی به اینترنت • ذخیره امن روی دستگاه';
 
   @override
-  String get categoryIdentity => 'هویتی و سجلی';
+  String get categoryIdentity => 'مدارک هویتی';
 
   @override
-  String get categoryHealth => 'سلامت و درمان';
+  String get categoryHealth => 'پزشکی و سلامت';
 
   @override
   String get categoryFinance => 'مالی و بانکی';
 
   @override
-  String get categoryHousing => 'مسکن و املاک';
+  String get categoryHousing => 'خانه و املاک';
 
   @override
   String get categoryVehicles => 'خودرو';
 
   @override
-  String get categoryWork => 'آموزش و کار';
+  String get categoryWork => 'تحصیل و کار';
 
   @override
-  String get categoryOther => 'سایر اسناد';
+  String get categoryOther => 'سایر مدارک';
 
   @override
   String get ownerSelf => 'خودم';

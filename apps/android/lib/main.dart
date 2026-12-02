@@ -73,7 +73,16 @@ class _LifeVaultAppState extends ConsumerState<LifeVaultApp>
       darkTheme: AppTheme.dark(),
       themeMode: vaultState.themePreference.toThemeMode(),
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 260),
+        duration: const Duration(milliseconds: 280),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) {
+          final scale = Tween<double>(begin: 0.985, end: 1.0).animate(animation);
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(scale: scale, child: child),
+          );
+        },
         child: switch (vaultState.gate) {
           VaultGateState.loading => const _SplashGate(key: ValueKey('loading')),
           VaultGateState.onboarding =>

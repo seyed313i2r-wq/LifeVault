@@ -310,8 +310,11 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 Text(
                                   l10n.fieldExpiryDate,
@@ -323,12 +326,16 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                                       value: CalendarOrigin.jalali,
                                       label: Text(
                                         vaultState.isPersian ? 'شمسی' : 'Jalali',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                     ButtonSegment(
                                       value: CalendarOrigin.gregorian,
                                       label: Text(
                                         vaultState.isPersian ? 'میلادی' : 'Greg.',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                   ],
@@ -484,75 +491,80 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
 
     return AlertDialog(
       title: Text(l10n.calendarJalali),
-      content: Row(
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: DropdownButtonFormField<int>(
-              initialValue: _year,
-              decoration: InputDecoration(
-                labelText: widget.isPersian ? 'سال' : 'Year',
-              ),
-              items: List.generate(71, (i) => 1380 + i)
-                  .map(
-                    (y) => DropdownMenuItem(
-                      value: y,
-                      child: Text(
-                        widget.isPersian
-                            ? JalaliCalendar.toPersianDigits('$y')
-                            : '$y',
-                      ),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (v) {
-                if (v != null) setState(() => _year = v);
-              },
+          DropdownButtonFormField<int>(
+            initialValue: _month,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: widget.isPersian ? 'ماه' : 'Month',
             ),
+            items: List.generate(12, (i) => i + 1)
+                .map(
+                  (m) => DropdownMenuItem(
+                    value: m,
+                    child: Text(months[m - 1]),
+                  ),
+                )
+                .toList(),
+            onChanged: (v) {
+              if (v != null) setState(() => _month = v);
+            },
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            flex: 2,
-            child: DropdownButtonFormField<int>(
-              initialValue: _month,
-              decoration: InputDecoration(
-                labelText: widget.isPersian ? 'ماه' : 'Month',
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<int>(
+                  initialValue: _day,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: widget.isPersian ? 'روز' : 'Day',
+                  ),
+                  items: List.generate(maxDays, (i) => i + 1)
+                      .map(
+                        (d) => DropdownMenuItem(
+                          value: d,
+                          child: Text(
+                            widget.isPersian
+                                ? JalaliCalendar.toPersianDigits('$d')
+                                : '$d',
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) setState(() => _day = v);
+                  },
+                ),
               ),
-              items: List.generate(12, (i) => i + 1)
-                  .map(
-                    (m) => DropdownMenuItem(
-                      value: m,
-                      child: Text(months[m - 1]),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (v) {
-                if (v != null) setState(() => _month = v);
-              },
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: DropdownButtonFormField<int>(
-              initialValue: _day,
-              decoration: InputDecoration(
-                labelText: widget.isPersian ? 'روز' : 'Day',
+              const SizedBox(width: 10),
+              Expanded(
+                child: DropdownButtonFormField<int>(
+                  initialValue: _year,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: widget.isPersian ? 'سال' : 'Year',
+                  ),
+                  items: List.generate(71, (i) => 1380 + i)
+                      .map(
+                        (y) => DropdownMenuItem(
+                          value: y,
+                          child: Text(
+                            widget.isPersian
+                                ? JalaliCalendar.toPersianDigits('$y')
+                                : '$y',
+                          ),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) setState(() => _year = v);
+                  },
+                ),
               ),
-              items: List.generate(maxDays, (i) => i + 1)
-                  .map(
-                    (d) => DropdownMenuItem(
-                      value: d,
-                      child: Text(
-                        widget.isPersian
-                            ? JalaliCalendar.toPersianDigits('$d')
-                            : '$d',
-                      ),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (v) {
-                if (v != null) setState(() => _day = v);
-              },
-            ),
+            ],
           ),
         ],
       ),

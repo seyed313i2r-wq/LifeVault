@@ -118,6 +118,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Expanded(
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 260),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, anim) {
+                    final slide = Tween<Offset>(
+                      begin: const Offset(0, 0.03),
+                      end: Offset.zero,
+                    ).animate(anim);
+                    return FadeTransition(
+                      opacity: anim,
+                      child: SlideTransition(position: slide, child: child),
+                    );
+                  },
                   child: _showCreateForm
                       ? _buildCreateForm(context, l10n, vaultState)
                       : _buildIntro(context, l10n, vaultState),
@@ -205,35 +217,39 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(14),
-              child: Row(
+              child: Wrap(
+                spacing: 12,
+                runSpacing: 10,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.calendarLabel,
-                            style: Theme.of(context).textTheme.labelLarge),
-                        const SizedBox(height: 2),
-                        Text(
-                          vaultState.defaultCalendar == CalendarOrigin.jalali
-                              ? l10n.calendarJalali
-                              : l10n.calendarGregorian,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
-                        ),
-                      ],
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.calendarLabel,
+                          style: Theme.of(context).textTheme.labelLarge),
+                      const SizedBox(height: 2),
+                      Text(
+                        vaultState.defaultCalendar == CalendarOrigin.jalali
+                            ? l10n.calendarJalali
+                            : l10n.calendarGregorian,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                      ),
+                    ],
                   ),
                   SegmentedButton<CalendarOrigin>(
                     segments: [
                       ButtonSegment(
                         value: CalendarOrigin.jalali,
-                        label: Text(l10n.isJalaliShort),
+                        label: Text(l10n.isJalaliShort,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                       ButtonSegment(
                         value: CalendarOrigin.gregorian,
-                        label: Text(l10n.isGregorianShort),
+                        label: Text(l10n.isGregorianShort,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                     ],
                     selected: {vaultState.defaultCalendar},

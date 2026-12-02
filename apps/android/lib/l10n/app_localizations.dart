@@ -125,25 +125,25 @@ abstract class AppLocalizations {
   /// No description provided for @languagePersian.
   ///
   /// In en, this message translates to:
-  /// **'فارسی (Persian)'**
+  /// **'فارسی'**
   String get languagePersian;
 
   /// No description provided for @languageEnglish.
   ///
   /// In en, this message translates to:
-  /// **'English (US)'**
+  /// **'English'**
   String get languageEnglish;
 
   /// No description provided for @calendarLabel.
   ///
   /// In en, this message translates to:
-  /// **'Preferred Calendar'**
+  /// **'Default Calendar'**
   String get calendarLabel;
 
   /// No description provided for @calendarJalali.
   ///
   /// In en, this message translates to:
-  /// **'Solar Hijri (Jalali)'**
+  /// **'Jalali'**
   String get calendarJalali;
 
   /// No description provided for @calendarGregorian.

@@ -148,7 +148,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 )
               : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 116),
                   itemCount: results.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {

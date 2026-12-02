@@ -57,7 +57,7 @@ class DashboardScreen extends ConsumerWidget {
         );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 116),
       children: [
         Container(
           padding: const EdgeInsets.all(20),

@@ -22,16 +22,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageLabel => 'Language';
 
   @override
-  String get languagePersian => 'فارسی (Persian)';
+  String get languagePersian => 'فارسی';
 
   @override
-  String get languageEnglish => 'English (US)';
+  String get languageEnglish => 'English';
 
   @override
-  String get calendarLabel => 'Preferred Calendar';
+  String get calendarLabel => 'Default Calendar';
 
   @override
-  String get calendarJalali => 'Solar Hijri (Jalali)';
+  String get calendarJalali => 'Jalali';
 
   @override
   String get calendarGregorian => 'Gregorian';
