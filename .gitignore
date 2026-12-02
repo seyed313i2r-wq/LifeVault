@@ -17,3 +17,15 @@ desktop.ini
 *.lvault
 *.tmp
 *.log
+
+# Flutter & Android build artifacts
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/android/.gradle/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/release/
+*.apk
+*.aab
