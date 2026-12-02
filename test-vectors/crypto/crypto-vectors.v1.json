@@ -1,0 +1,77 @@
+{
+  "_license": "SPDX-License-Identifier: Apache-2.0",
+  "spec_version": "1.0.0",
+  "spec_ref": "specs/v1/crypto/crypto-spec.v1.md",
+  "validation_status": "pending_validation",
+  "notice": "Expected cryptographic outputs are intentionally null and MUST NOT be fabricated. Populate and cross-verify via real Argon2id + HKDF-SHA-256 + AES-256-GCM implementations in Dart and TypeScript during Phase 1 Steps 3-4.",
+  "argon2id_candidate_vectors": [
+    {
+      "id": "kdf-candidate-32mib",
+      "status": "pending_validation",
+      "note": "Primary benchmark candidate; parameters are NOT final constants.",
+      "input": {
+        "passphrase_utf8": "lifevault-test-passphrase-۱۴۰۵",
+        "salt_hex": "000102030405060708090a0b0c0d0e0f",
+        "algorithm": "argon2id",
+        "version": 19,
+        "m_kib": 32768,
+        "t_iters": 3,
+        "p_lanes": 1,
+        "output_len": 32
+      },
+      "expected_kek_hex": null
+    },
+    {
+      "id": "kdf-fallback-19mib",
+      "status": "pending_validation",
+      "note": "Low-RAM fallback benchmark candidate; parameters are NOT final constants.",
+      "input": {
+        "passphrase_utf8": "lifevault-test-passphrase-۱۴۰۵",
+        "salt_hex": "000102030405060708090a0b0c0d0e0f",
+        "algorithm": "argon2id",
+        "version": 19,
+        "m_kib": 19456,
+        "t_iters": 4,
+        "p_lanes": 1,
+        "output_len": 32
+      },
+      "expected_kek_hex": null
+    }
+  ],
+  "hkdf_domain_vectors": [
+    {
+      "id": "hkdf-domain-subkeys",
+      "status": "pending_validation",
+      "input": {
+        "vmk_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "vault_id_uuid": "4c696665-5661-4c75-8c74-000000000001",
+        "vault_id_bytes_hex": "4c69666556614c758c74000000000001",
+        "blob_id_ascii": "a1b2c3d4-e5f6-4789-8abc-000000000002",
+        "blob_salt_hex": "22222222222222222222222222222222"
+      },
+      "expected_k_db_hex": null,
+      "expected_k_blob_root_hex": null,
+      "expected_k_blob_hex": null
+    }
+  ],
+  "aes_gcm_chunk_vectors": [
+    {
+      "id": "chunk-single-final",
+      "status": "pending_validation",
+      "input": {
+        "blob_uuid_hex": "a1b2c3d4e5f647898abc000000000002",
+        "blob_salt_hex": "22222222222222222222222222222222",
+        "nonce_prefix_hex": "3333333333333333",
+        "chunk_size_u32": 1048576,
+        "total_plaintext_size_u64": 36,
+        "chunk_index_u32": 0,
+        "is_final_byte": 1,
+        "plaintext_utf8": "LifeVault sample document payload v1"
+      },
+      "expected_nonce_hex": "333333333333333300000000",
+      "expected_aad_hex": null,
+      "expected_ciphertext_hex": null,
+      "expected_tag_hex": null
+    }
+  ]
+}

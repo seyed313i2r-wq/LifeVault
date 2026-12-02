@@ -1,0 +1,64 @@
+{
+  "_license": "SPDX-License-Identifier: Apache-2.0",
+  "spec_version": "1.0.0",
+  "spec_ref": "specs/v1/text-normalization/text-normalization.v1.md",
+  "validation_status": "verified",
+  "normalization_cases": [
+    {
+      "id": "norm-01-arabic-letters",
+      "description": "Normalize Arabic Yeh/Kaf/Alef/Teh-Marbuta variants to canonical Persian search forms",
+      "input": "كارت ملى و شناسنامة أحمد",
+      "expected_normalized": "کارت ملی و شناسنامه احمد",
+      "expected_index_tokens": ["کارت", "ملی", "و", "شناسنامه", "احمد"]
+    },
+    {
+      "id": "norm-02-persian-arabic-digits",
+      "description": "Fold Persian and Arabic-Indic numerals to ASCII digits",
+      "input": "انقضا ۱۴۰۵/۰۸/۱۵ و كد ٠١٢٣٤٥",
+      "expected_normalized": "انقضا 1405/08/15 و کد 012345",
+      "expected_index_tokens": ["انقضا", "1405", "08", "15", "و", "کد", "012345"]
+    },
+    {
+      "id": "norm-03-diacritics-tatweel",
+      "description": "Strip Arabic diacritics and Tatweel/Kashida",
+      "input": "گُذَرنامـــه مُعتَبَر",
+      "expected_normalized": "گذرنامه معتبر",
+      "expected_index_tokens": ["گذرنامه", "معتبر"]
+    },
+    {
+      "id": "norm-04-zwnj-dual-expansion",
+      "description": "Emit both joined and split tokens for ZWNJ words",
+      "input": "کارت‌ملی می‌خواهم",
+      "expected_normalized": "کارت\u200cملی می\u200cخواهم",
+      "expected_index_tokens": ["کارتملی", "کارت", "ملی", "میخواهم", "می", "خواهم"]
+    },
+    {
+      "id": "norm-05-mixed-bidi-code",
+      "description": "Normalize mixed Persian/English reference numbers and lowercase Latin",
+      "input": "گذرنامه Passport IR-۹۸۷۶۵۴",
+      "expected_normalized": "گذرنامه passport ir-987654",
+      "expected_index_tokens": ["گذرنامه", "passport", "ir", "987654"]
+    },
+    {
+      "id": "norm-06-hamza-alef-forms",
+      "description": "Normalize Hamza-on-Waw/Yeh and Alef Madda/Hamza forms",
+      "input": "آزمایش مسئولیت مأخذ مؤلف",
+      "expected_normalized": "ازمایش مسیولیت ماخذ مولف",
+      "expected_index_tokens": ["ازمایش", "مسیولیت", "ماخذ", "مولف"]
+    }
+  ],
+  "query_match_cases": [
+    {
+      "id": "qmatch-01",
+      "indexed_document_text": "کارت‌ملی هوشمند ۱۴۰۵",
+      "matching_queries": ["کارت ملی", "کارت‌ملی", "کارتملی", "كارت ملى", "1405", "۱۴۰۵"],
+      "non_matching_queries": ["گذرنامه", "1404"]
+    },
+    {
+      "id": "qmatch-02",
+      "indexed_document_text": "Insurance Policy No. INS-2026-۹۹",
+      "matching_queries": ["insurance", "INS", "2026", "۹۹", "99"],
+      "non_matching_queries": ["2025"]
+    }
+  ]
+}

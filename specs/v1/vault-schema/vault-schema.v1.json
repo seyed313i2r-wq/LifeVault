@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lifevault.local/specs/v1/vault-schema/vault-schema.v1.json",
+  "title": "LifeVault Vault Data Schema v1",
+  "description": "SPDX-License-Identifier: Apache-2.0 — Platform-independent canonical schema for LifeVault v1 entities.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "vault",
+    "categories",
+    "owners",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "vault": {
+      "$ref": "#/$defs/VaultMetadata"
+    },
+    "categories": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CategoryRecord" }
+    },
+    "owners": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PersonOwnerRecord" }
+    },
+    "documents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DocumentRecord" }
+    }
+  },
+  "$defs": {
+    "UUIDv4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "CalendarOrigin": {
+      "type": "string",
+      "enum": ["jalali", "gregorian"]
+    },
+    "CalendarDateValue": {
+      "type": "object",
+      "required": ["iso_date", "calendar_origin"],
+      "additionalProperties": false,
+      "properties": {
+        "iso_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Canonical ISO-8601 proleptic Gregorian date YYYY-MM-DD."
+        },
+        "calendar_origin": {
+          "$ref": "#/$defs/CalendarOrigin"
+        }
+      }
+    },
+    "VaultMetadata": {
+      "type": "object",
+      "required": [
+        "vault_id",
+        "display_name",
+        "preferred_language",
+        "default_calendar",
+        "numeral_preference",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vault_id": { "$ref": "#/$defs/UUIDv4" },
+        "display_name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "preferred_language": { "type": "string", "enum": ["fa-IR", "en-US"] },
+        "default_calendar": { "$ref": "#/$defs/CalendarOrigin" },
+        "numeral_preference": { "type": "string", "enum": ["locale", "persian", "latin"] },
+        "created_at": { "$ref": "#/$defs/UtcTimestamp" },
+        "updated_at": { "$ref": "#/$defs/UtcTimestamp" }
+      }
+    },
+    "CategoryRecord": {
+      "type": "object",
+      "required": ["category_id", "slug", "name_en", "name_fa", "is_builtin", "sort_order"],
+      "additionalProperties": false,
+      "properties": {
+        "category_id": { "$ref": "#/$defs/UUIDv4" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name_en": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name_fa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "icon_key": { "type": "string", "maxLength": 64 },
+        "is_builtin": { "type": "boolean" },
+        "sort_order": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "PersonOwnerRecord": {
+      "type": "object",
+      "required": ["owner_id", "label", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "owner_id": { "$ref": "#/$defs/UUIDv4" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "created_at": { "$ref": "#/$defs/UtcTimestamp" }
+      }
+    },
+    "DocumentRecord": {
+      "type": "object",
+      "required": [
+        "doc_id",
+        "title",
+        "tags",
+        "reminder_days",
+        "notes",
+        "extracted_text",
+        "is_pinned",
+        "is_archived",
+        "attachments",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": { "$ref": "#/$defs/UUIDv4" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category_id": {
+          "oneOf": [{ "$ref": "#/$defs/UUIDv4" }, { "type": "null" }]
+        },
+        "owner_id": {
+          "oneOf": [{ "$ref": "#/$defs/UUIDv4" }, { "type": "null" }]
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+        },
+        "reference_number": {
+          "oneOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }]
+        },
+        "issue_date": {
+          "oneOf": [{ "$ref": "#/$defs/CalendarDateValue" }, { "type": "null" }]
+        },
+        "expiry_date": {
+          "oneOf": [{ "$ref": "#/$defs/CalendarDateValue" }, { "type": "null" }]
+        },
+        "reminder_days": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 3650 }
+        },
+        "notes": { "type": "string", "maxLength": 20000 },
+        "extracted_text": {
+          "oneOf": [{ "type": "string", "maxLength": 2000000 }, { "type": "null" }],
+          "description": "Reserved in v1 for embedded PDF text-layer extraction (MVP) and future offline OCR (Phase 4)."
+        },
+        "is_pinned": { "type": "boolean" },
+        "is_archived": { "type": "boolean" },
+        "thumbnail_blob_id": {
+          "oneOf": [{ "$ref": "#/$defs/UUIDv4" }, { "type": "null" }]
+        },
+        "attachments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AttachmentRecord" }
+        },
+        "revision": { "type": "integer", "minimum": 1 },
+        "created_at": { "$ref": "#/$defs/UtcTimestamp" },
+        "updated_at": { "$ref": "#/$defs/UtcTimestamp" }
+      }
+    },
+    "AttachmentRecord": {
+      "oneOf": [
+        { "$ref": "#/$defs/PdfAttachment" },
+        { "$ref": "#/$defs/ImageSetAttachment" }
+      ]
+    },
+    "PdfAttachment": {
+      "type": "object",
+      "required": [
+        "attachment_id",
+        "kind",
+        "blob_id",
+        "original_filename",
+        "mime_type",
+        "byte_size_plaintext",
+        "sha256_plaintext",
+        "page_count",
+        "pdf_text_extracted",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attachment_id": { "$ref": "#/$defs/UUIDv4" },
+        "kind": { "type": "string", "const": "pdf" },
+        "blob_id": { "$ref": "#/$defs/UUIDv4" },
+        "original_filename": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "mime_type": { "type": "string", "const": "application/pdf" },
+        "byte_size_plaintext": { "type": "integer", "minimum": 1 },
+        "sha256_plaintext": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "page_count": {
+          "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }]
+        },
+        "pdf_text_extracted": { "type": "boolean" },
+        "created_at": { "$ref": "#/$defs/UtcTimestamp" }
+      }
+    },
+    "ImageSetAttachment": {
+      "type": "object",
+      "required": [
+        "attachment_id",
+        "kind",
+        "pages",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attachment_id": { "$ref": "#/$defs/UUIDv4" },
+        "kind": { "type": "string", "const": "image_set" },
+        "label": {
+          "oneOf": [{ "type": "string", "maxLength": 120 }, { "type": "null" }]
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/AttachmentPage" }
+        },
+        "created_at": { "$ref": "#/$defs/UtcTimestamp" }
+      }
+    },
+    "AttachmentPage": {
+      "type": "object",
+      "required": [
+        "page_id",
+        "page_index",
+        "blob_id",
+        "mime_type",
+        "byte_size_plaintext",
+        "sha256_plaintext",
+        "rotation_deg"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page_id": { "$ref": "#/$defs/UUIDv4" },
+        "page_index": { "type": "integer", "minimum": 0 },
+        "blob_id": { "$ref": "#/$defs/UUIDv4" },
+        "mime_type": {
+          "type": "string",
+          "enum": ["image/webp", "image/jpeg", "image/png"]
+        },
+        "byte_size_plaintext": { "type": "integer", "minimum": 1 },
+        "sha256_plaintext": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "width": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+        "height": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+        "rotation_deg": { "type": "integer", "enum": [0, 90, 180, 270] }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_license": "SPDX-License-Identifier: Apache-2.0",
+  "spec_version": "1.0.0",
+  "spec_ref": "specs/v1/calendar/calendar.v1.md",
+  "validation_status": "pending_validation",
+  "provisional_check": ".NET System.Globalization.PersianCalendar",
+  "verification_note": "Checked against .NET System.Globalization.PersianCalendar, which does not independently establish official Iranian astronomical calendar accuracy. Must be independently verified against official Iranian astronomical ephemeris/calendar tables before freezing v1.",
+  "leap_years": [
+    { "jalali_year": 1357, "is_leap": false, "esfand_days": 29 },
+    { "jalali_year": 1375, "is_leap": true,  "esfand_days": 30 },
+    { "jalali_year": 1378, "is_leap": false, "esfand_days": 29 },
+    { "jalali_year": 1379, "is_leap": true,  "esfand_days": 30 },
+    { "jalali_year": 1395, "is_leap": true,  "esfand_days": 30 },
+    { "jalali_year": 1399, "is_leap": true,  "esfand_days": 30 },
+    { "jalali_year": 1400, "is_leap": false, "esfand_days": 29 },
+    { "jalali_year": 1403, "is_leap": true,  "esfand_days": 30 },
+    { "jalali_year": 1404, "is_leap": false, "esfand_days": 29 },
+    { "jalali_year": 1407, "is_leap": false, "esfand_days": 29 },
+    { "jalali_year": 1408, "is_leap": true,  "esfand_days": 30 },
+    { "jalali_year": 1411, "is_leap": false, "esfand_days": 29 }
+  ],
+  "round_trip_conversions": [
+    { "id": "cal-01", "jalali": "1357-11-22", "gregorian": "1979-02-11" },
+    { "id": "cal-02", "jalali": "1375-12-30", "gregorian": "1997-03-20" },
+    { "id": "cal-03", "jalali": "1378-12-29", "gregorian": "2000-03-19" },
+    { "id": "cal-04", "jalali": "1379-01-01", "gregorian": "2000-03-20" },
+    { "id": "cal-05", "jalali": "1399-12-30", "gregorian": "2021-03-20" },
+    { "id": "cal-06", "jalali": "1400-01-01", "gregorian": "2021-03-21" },
+    { "id": "cal-07", "jalali": "1403-12-30", "gregorian": "2025-03-20" },
+    { "id": "cal-08", "jalali": "1404-01-01", "gregorian": "2025-03-21" },
+    { "id": "cal-09", "jalali": "1404-06-31", "gregorian": "2025-09-22" },
+    { "id": "cal-10", "jalali": "1405-09-11", "gregorian": "2026-12-02" },
+    { "id": "cal-11", "jalali": "1408-12-30", "gregorian": "2030-03-20" },
+    { "id": "cal-12", "jalali": "1409-01-01", "gregorian": "2030-03-21" },
+    { "id": "cal-13", "jalali": "1411-12-29", "gregorian": "2033-03-19" },
+    { "id": "cal-14", "jalali": "1412-01-01", "gregorian": "2033-03-20" }
+  ],
+  "invalid_jalali_dates": [
+    { "id": "inv-01", "year": 1404, "month": 12, "day": 30, "reason": "1404 is not a leap year" },
+    { "id": "inv-02", "year": 1407, "month": 12, "day": 30, "reason": "1407 is not a leap year" },
+    { "id": "inv-03", "year": 1403, "month": 7,  "day": 31, "reason": "Mehr has 30 days" },
+    { "id": "inv-04", "year": 1403, "month": 13, "day": 1,  "reason": "Month out of range" },
+    { "id": "inv-05", "year": 1403, "month": 1,  "day": 0,  "reason": "Day out of range" }
+  ]
+}

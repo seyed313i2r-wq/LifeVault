@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lifevault.local/specs/v1/crypto/crypto-envelope.v1.schema.json",
+  "title": "LifeVault Cryptographic Vault Header Schema v1",
+  "description": "SPDX-License-Identifier: Apache-2.0 — Platform-independent vault header and key-slot envelope metadata.",
+  "type": "object",
+  "required": [
+    "format_version",
+    "vault_id",
+    "cipher_id",
+    "key_slots"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": { "type": "integer", "const": 1 },
+    "vault_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "cipher_id": {
+      "type": "string",
+      "enum": ["aes-256-gcm"]
+    },
+    "key_slots": {
+      "type": "object",
+      "required": ["passphrase"],
+      "additionalProperties": false,
+      "properties": {
+        "passphrase": { "$ref": "#/$defs/PassphraseKeySlot" },
+        "android_biometric": {
+          "oneOf": [{ "$ref": "#/$defs/AndroidBiometricKeySlot" }, { "type": "null" }]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Base64Url": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "Argon2idParams": {
+      "type": "object",
+      "required": ["algorithm", "version", "m_kib", "t_iters", "p_lanes", "salt_b64"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "const": "argon2id" },
+        "version": { "type": "integer", "const": 19 },
+        "m_kib": {
+          "type": "integer",
+          "minimum": 19456,
+          "description": "Candidate memory cost in KiB; must be read from header rather than hardcoded."
+        },
+        "t_iters": { "type": "integer", "minimum": 2 },
+        "p_lanes": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "salt_b64": { "$ref": "#/$defs/Base64Url" }
+      }
+    },
+    "PassphraseKeySlot": {
+      "type": "object",
+      "required": ["kdf", "nonce_b64", "wrapped_vmk_b64", "tag_b64"],
+      "additionalProperties": false,
+      "properties": {
+        "kdf": { "$ref": "#/$defs/Argon2idParams" },
+        "nonce_b64": { "$ref": "#/$defs/Base64Url" },
+        "wrapped_vmk_b64": { "$ref": "#/$defs/Base64Url" },
+        "tag_b64": { "$ref": "#/$defs/Base64Url" }
+      }
+    },
+    "AndroidBiometricKeySlot": {
+      "type": "object",
+      "description": "Convenience-only wrapped copy of VMK protected by Android Keystore BiometricPrompt; never replaces passphrase slot.",
+      "required": ["keystore_alias", "iv_b64", "wrapped_vmk_b64", "tag_b64"],
+      "additionalProperties": false,
+      "properties": {
+        "keystore_alias": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "iv_b64": { "$ref": "#/$defs/Base64Url" },
+        "wrapped_vmk_b64": { "$ref": "#/$defs/Base64Url" },
+        "tag_b64": { "$ref": "#/$defs/Base64Url" }
+      }
+    }
+  }
+}

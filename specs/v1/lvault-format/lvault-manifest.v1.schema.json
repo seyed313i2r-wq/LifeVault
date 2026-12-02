@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lifevault.local/specs/v1/lvault-format/lvault-manifest.v1.schema.json",
+  "title": "LifeVault .lvault Decrypted Manifest Schema v1",
+  "description": "SPDX-License-Identifier: Apache-2.0 — Schema for the AEAD-encrypted manifest inside an .lvault v1 portable archive.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "exported_at",
+    "source_platform",
+    "vault_snapshot",
+    "blobs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": { "type": "integer", "const": 1 },
+    "exported_at": { "type": "string", "format": "date-time" },
+    "source_platform": { "type": "string", "enum": ["android", "web", "test-vector"] },
+    "export_scope": { "type": "string", "enum": ["full", "partial"] },
+    "vault_snapshot": {
+      "$ref": "../vault-schema/vault-schema.v1.json"
+    },
+    "blobs": {
+      "type": "array",
+      "description": "Exact ordered list of blobs appearing in Section 4 of the .lvault stream.",
+      "items": {
+        "type": "object",
+        "required": [
+          "blob_id",
+          "nonce_prefix_b64",
+          "chunk_size",
+          "byte_size_plaintext",
+          "chunk_count",
+          "sha256_plaintext"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "blob_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "nonce_prefix_b64": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "8-byte base64url prefix combined with uint32_be(chunk_index) for 12-byte AES-GCM nonces."
+          },
+          "chunk_size": { "type": "integer", "const": 1048576 },
+          "byte_size_plaintext": { "type": "integer", "minimum": 1 },
+          "chunk_count": { "type": "integer", "minimum": 1 },
+          "sha256_plaintext": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
