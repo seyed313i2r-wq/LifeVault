@@ -29,9 +29,9 @@ class _AppShellState extends ConsumerState<AppShell> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => ImportDocumentSheet(
-        initialCategoryId: _libraryCategoryFilter,
-      ),
+      sheetAnimationStyle: vaultOverlayAnimationStyle,
+      builder: (_) =>
+          ImportDocumentSheet(initialCategoryId: _libraryCategoryFilter),
     );
   }
 
@@ -81,8 +81,11 @@ class _AppShellState extends ConsumerState<AppShell> {
                     color: semantic.accentSoft,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.shield_rounded,
-                      size: 19, color: scheme.primary),
+                  child: Icon(
+                    Icons.shield_rounded,
+                    size: 19,
+                    color: scheme.primary,
+                  ),
                 ),
                 const SizedBox(width: 10),
               ],
@@ -242,7 +245,9 @@ class _ModernBottomNavBar extends StatelessWidget {
                       duration: const Duration(milliseconds: 220),
                       curve: Curves.easeOutCubic,
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 6),
+                        horizontal: 6,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: selected
                             ? semantic.accentSoft
@@ -270,9 +275,7 @@ class _ModernBottomNavBar extends StatelessWidget {
                             child: Text(
                               item.label,
                               maxLines: 1,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelSmall
+                              style: Theme.of(context).textTheme.labelSmall
                                   ?.copyWith(
                                     color: selected
                                         ? scheme.primary

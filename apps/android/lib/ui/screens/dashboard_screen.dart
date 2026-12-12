@@ -19,6 +19,7 @@ class DashboardScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: vaultOverlayAnimationStyle,
       builder: (_) => const ImportDocumentSheet(),
     );
   }
@@ -28,6 +29,7 @@ class DashboardScreen extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: vaultOverlayAnimationStyle,
       builder: (_) => DocumentDetailSheet(docId: docId),
     );
   }
@@ -41,20 +43,22 @@ class DashboardScreen extends ConsumerWidget {
 
     final scheme = Theme.of(context).colorScheme;
     final semantic = context.vaultColors;
-    final activeDocs =
-        snapshot.documents.where((d) => !d.isArchived).toList();
+    final activeDocs = snapshot.documents.where((d) => !d.isArchived).toList();
     final pinnedDocs = activeDocs.where((d) => d.isPinned).toList();
-    final expiringDocs = activeDocs.where((d) {
-      final days = d.daysUntilExpiry();
-      return days != null && days <= 60;
-    }).toList()
-      ..sort((a, b) =>
-          (a.daysUntilExpiry() ?? 9999).compareTo(b.daysUntilExpiry() ?? 9999));
+    final expiringDocs =
+        activeDocs.where((d) {
+          final days = d.daysUntilExpiry();
+          return days != null && days <= 60;
+        }).toList()..sort(
+          (a, b) => (a.daysUntilExpiry() ?? 9999).compareTo(
+            b.daysUntilExpiry() ?? 9999,
+          ),
+        );
 
     CategoryRecord categoryFor(String id) => snapshot.categories.firstWhere(
-          (c) => c.categoryId == id,
-          orElse: () => snapshot.categories.last,
-        );
+      (c) => c.categoryId == id,
+      orElse: () => snapshot.categories.last,
+    );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 116),
@@ -75,7 +79,9 @@ class DashboardScreen extends ConsumerWidget {
                   Flexible(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
                       decoration: BoxDecoration(
                         color: scheme.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(10),
@@ -83,17 +89,18 @@ class DashboardScreen extends ConsumerWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.verified_user_rounded,
-                              size: 14, color: scheme.primary),
+                          Icon(
+                            Icons.verified_user_rounded,
+                            size: 14,
+                            color: scheme.primary,
+                          ),
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
                               l10n.offlineBadge,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelSmall
+                              style: Theme.of(context).textTheme.labelSmall
                                   ?.copyWith(
                                     color: scheme.primary,
                                     fontWeight: FontWeight.w700,
@@ -121,9 +128,8 @@ class DashboardScreen extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(
                 l10n.dashboardProtectedCount(activeDocs.length),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               Row(
@@ -147,8 +153,11 @@ class DashboardScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(22),
               child: Column(
                 children: [
-                  Icon(Icons.folder_copy_outlined,
-                      size: 44, color: scheme.primary),
+                  Icon(
+                    Icons.folder_copy_outlined,
+                    size: 44,
+                    color: scheme.primary,
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     l10n.dashboardEmptyTitle,
@@ -158,9 +167,8 @@ class DashboardScreen extends ConsumerWidget {
                   Text(
                     l10n.dashboardEmptySubtitle,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: scheme.onSurfaceVariant,
-                        ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 16),
                   OutlinedButton.icon(
@@ -186,8 +194,10 @@ class DashboardScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    Icon(Icons.check_circle_outline_rounded,
-                        color: semantic.successFg),
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      color: semantic.successFg,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -200,7 +210,9 @@ class DashboardScreen extends ConsumerWidget {
               ),
             )
           else
-            ...expiringDocs.take(3).map(
+            ...expiringDocs
+                .take(3)
+                .map(
                   (doc) => Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: DocumentCard(
@@ -244,7 +256,9 @@ class DashboardScreen extends ConsumerWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 10),
-          ...activeDocs.take(5).map(
+          ...activeDocs
+              .take(5)
+              .map(
                 (doc) => Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: DocumentCard(

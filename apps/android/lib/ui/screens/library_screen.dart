@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/vault_models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/vault_controller.dart';
+import '../theme/app_theme.dart';
 import '../widgets/vault_widgets.dart';
 import 'document_detail_sheet.dart';
 
@@ -52,9 +53,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     );
 
     CategoryRecord categoryFor(String id) => snapshot.categories.firstWhere(
-          (c) => c.categoryId == id,
-          orElse: () => snapshot.categories.last,
-        );
+      (c) => c.categoryId == id,
+      orElse: () => snapshot.categories.last,
+    );
 
     final selectedCat = widget.selectedCategoryId == null
         ? null
@@ -94,7 +95,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         selected: true,
                         label: Text(
                           selectedCat.localizedName(
-                              isPersian: vaultState.isPersian),
+                            isPersian: vaultState.isPersian,
+                          ),
                         ),
                         onDeleted: widget.onClearCategory,
                       ),
@@ -141,9 +143,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     child: Text(
                       l10n.libraryEmptyResults,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 )
@@ -163,8 +164,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           context: context,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
-                          builder: (_) =>
-                              DocumentDetailSheet(docId: doc.docId),
+                          sheetAnimationStyle: vaultOverlayAnimationStyle,
+                          builder: (_) => DocumentDetailSheet(docId: doc.docId),
                         );
                       },
                       onTogglePin: () => controller.togglePin(doc.docId),

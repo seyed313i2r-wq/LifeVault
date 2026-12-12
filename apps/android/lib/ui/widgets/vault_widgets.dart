@@ -9,14 +9,14 @@ import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 
 IconData categoryIconFor(String iconKey) => switch (iconKey) {
-      'badge' => Icons.badge_rounded,
-      'medical' => Icons.medical_information_rounded,
-      'finance' => Icons.account_balance_wallet_rounded,
-      'home' => Icons.home_work_rounded,
-      'car' => Icons.directions_car_filled_rounded,
-      'work' => Icons.work_rounded,
-      _ => Icons.folder_rounded,
-    };
+  'badge' => Icons.badge_rounded,
+  'medical' => Icons.medical_information_rounded,
+  'finance' => Icons.account_balance_wallet_rounded,
+  'home' => Icons.home_work_rounded,
+  'car' => Icons.directions_car_filled_rounded,
+  'work' => Icons.work_rounded,
+  _ => Icons.folder_rounded,
+};
 
 String formatBytesLabel(int bytes) {
   if (bytes < 1024) return '$bytes B';
@@ -43,19 +43,37 @@ class ScaleTap extends StatefulWidget {
 
 class _ScaleTapState extends State<ScaleTap> {
   bool _pressed = false;
+  bool _hovered = false;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTapDown: widget.onTap == null ? null : (_) => setState(() => _pressed = true),
-      onTapUp: widget.onTap == null ? null : (_) => setState(() => _pressed = false),
-      onTapCancel: widget.onTap == null ? null : () => setState(() => _pressed = false),
-      child: AnimatedScale(
-        scale: _pressed ? widget.pressedScale : 1.0,
-        duration: const Duration(milliseconds: 110),
-        curve: Curves.easeOutCubic,
-        child: widget.child,
+    return MouseRegion(
+      cursor: widget.onTap == null
+          ? MouseCursor.defer
+          : SystemMouseCursors.click,
+      onEnter: (_) {
+        if (widget.onTap != null) setState(() => _hovered = true);
+      },
+      onExit: (_) {
+        if (_hovered) setState(() => _hovered = false);
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTapDown: widget.onTap == null
+            ? null
+            : (_) => setState(() => _pressed = true),
+        onTapUp: widget.onTap == null
+            ? null
+            : (_) => setState(() => _pressed = false),
+        onTapCancel: widget.onTap == null
+            ? null
+            : () => setState(() => _pressed = false),
+        child: AnimatedScale(
+          scale: _pressed ? widget.pressedScale : (_hovered ? 1.012 : 1.0),
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOutCubic,
+          child: widget.child,
+        ),
       ),
     );
   }
@@ -63,11 +81,7 @@ class _ScaleTapState extends State<ScaleTap> {
 
 /// Subtle, performant entry transition for cards and sections.
 class FadeSlideIn extends StatelessWidget {
-  const FadeSlideIn({
-    super.key,
-    required this.child,
-    this.delayMs = 0,
-  });
+  const FadeSlideIn({super.key, required this.child, this.delayMs = 0});
 
   final Widget child;
   final int delayMs;
@@ -133,14 +147,16 @@ class QuickControlsBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.translate_rounded,
-                      size: 16, color: Theme.of(context).colorScheme.primary),
+                  Icon(
+                    Icons.translate_rounded,
+                    size: 16,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     isPersian ? 'EN' : 'فا',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
@@ -223,10 +239,10 @@ class ReferenceCodePill extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontFamily: 'monospace',
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.4,
-                      ),
+                    fontFamily: 'monospace',
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.4,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),
@@ -311,9 +327,8 @@ class DocumentCard extends StatelessWidget {
                             '${category.localizedName(isPersian: isPersian)} • ${document.ownerLabel}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: scheme.onSurfaceVariant,
-                                ),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: scheme.onSurfaceVariant),
                           ),
                         ],
                       ),
@@ -367,7 +382,9 @@ class DocumentCard extends StatelessWidget {
                       if (document.attachments.isNotEmpty)
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: semantic.subtleSurface,
                             borderRadius: BorderRadius.circular(10),
@@ -385,10 +402,9 @@ class DocumentCard extends StatelessWidget {
                               const SizedBox(width: 4),
                               Text(
                                 formatBytesLabel(
-                                    document.attachments.first.byteSizePlaintext),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelSmall
+                                  document.attachments.first.byteSizePlaintext,
+                                ),
+                                style: Theme.of(context).textTheme.labelSmall
                                     ?.copyWith(color: scheme.onSurfaceVariant),
                               ),
                             ],
@@ -447,10 +463,8 @@ class _ExpiryBadge extends StatelessWidget {
           const SizedBox(width: 5),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: fg,
-                  fontWeight: FontWeight.w600,
-                ),
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(color: fg, fontWeight: FontWeight.w600),
           ),
         ],
       ),

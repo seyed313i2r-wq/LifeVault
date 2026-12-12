@@ -46,8 +46,8 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
   void initState() {
     super.initState();
     final vaultState = ref.read(vaultControllerProvider);
-    final categories = vaultState.snapshot?.categories ??
-        CategoryRecord.defaultCategories();
+    final categories =
+        vaultState.snapshot?.categories ?? CategoryRecord.defaultCategories();
     _categoryId = widget.initialCategoryId ?? categories.first.categoryId;
     _dateCalendar = vaultState.defaultCalendar;
     _ownerController.text = vaultState.isPersian ? 'خودم' : 'Self';
@@ -89,7 +89,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
       _pickedBytes = bytes;
       if (_titleController.text.trim().isEmpty) {
         final dot = picked.name.lastIndexOf('.');
-        _titleController.text = dot > 0 ? picked.name.substring(0, dot) : picked.name;
+        _titleController.text = dot > 0
+            ? picked.name.substring(0, dot)
+            : picked.name;
       }
     });
   }
@@ -98,8 +100,10 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
     if (_dateCalendar == CalendarOrigin.jalali) {
       final picked = await showDialog<DateTime>(
         context: context,
+        animationStyle: vaultOverlayAnimationStyle,
         builder: (ctx) => _JalaliDatePickerDialog(
-          initialDate: _expiryDate?.toDateTime() ??
+          initialDate:
+              _expiryDate?.toDateTime() ??
               DateTime.now().add(const Duration(days: 365)),
           isPersian: ref.read(vaultControllerProvider).isPersian,
         ),
@@ -148,7 +152,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
         .where((e) => e.isNotEmpty)
         .toList();
 
-    await ref.read(vaultControllerProvider.notifier).addDocument(
+    await ref
+        .read(vaultControllerProvider.notifier)
+        .addDocument(
           title: _titleController.text,
           categoryId: _categoryId,
           ownerLabel: _ownerController.text,
@@ -171,8 +177,8 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final vaultState = ref.watch(vaultControllerProvider);
-    final categories = vaultState.snapshot?.categories ??
-        CategoryRecord.defaultCategories();
+    final categories =
+        vaultState.snapshot?.categories ?? CategoryRecord.defaultCategories();
     final semantic = context.vaultColors;
     final scheme = Theme.of(context).colorScheme;
 
@@ -199,8 +205,10 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                 ),
               ),
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 14,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -209,8 +217,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     IconButton(
-                      onPressed:
-                          _isSaving ? null : () => Navigator.of(context).pop(),
+                      onPressed: _isSaving
+                          ? null
+                          : () => Navigator.of(context).pop(),
                       icon: const Icon(Icons.close_rounded),
                     ),
                   ],
@@ -241,13 +250,13 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                             )
                           : l10n.importNoFileSelected,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: _pickedFilename != null
-                                ? scheme.primary
-                                : scheme.onSurfaceVariant,
-                            fontWeight: _pickedFilename != null
-                                ? FontWeight.w600
-                                : FontWeight.normal,
-                          ),
+                        color: _pickedFilename != null
+                            ? scheme.primary
+                            : scheme.onSurfaceVariant,
+                        fontWeight: _pickedFilename != null
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     TextField(
@@ -261,13 +270,17 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                     const SizedBox(height: 14),
                     DropdownButtonFormField<String>(
                       initialValue: _categoryId,
-                      decoration: InputDecoration(labelText: l10n.fieldCategory),
+                      decoration: InputDecoration(
+                        labelText: l10n.fieldCategory,
+                      ),
                       items: categories
                           .map(
                             (c) => DropdownMenuItem(
                               value: c.categoryId,
                               child: Text(
-                                c.localizedName(isPersian: vaultState.isPersian),
+                                c.localizedName(
+                                  isPersian: vaultState.isPersian,
+                                ),
                               ),
                             ),
                           )
@@ -275,7 +288,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                       onChanged: _isSaving
                           ? null
                           : (val) {
-                              if (val != null) setState(() => _categoryId = val);
+                              if (val != null) {
+                                setState(() => _categoryId = val);
+                              }
                             },
                     ),
                     const SizedBox(height: 14),
@@ -285,7 +300,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                           child: TextField(
                             controller: _ownerController,
                             enabled: !_isSaving,
-                            decoration: InputDecoration(labelText: l10n.fieldOwner),
+                            decoration: InputDecoration(
+                              labelText: l10n.fieldOwner,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -325,7 +342,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                                     ButtonSegment(
                                       value: CalendarOrigin.jalali,
                                       label: Text(
-                                        vaultState.isPersian ? 'شمسی' : 'Jalali',
+                                        vaultState.isPersian
+                                            ? 'شمسی'
+                                            : 'Jalali',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -333,7 +352,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                                     ButtonSegment(
                                       value: CalendarOrigin.gregorian,
                                       label: Text(
-                                        vaultState.isPersian ? 'میلادی' : 'Greg.',
+                                        vaultState.isPersian
+                                            ? 'میلادی'
+                                            : 'Greg.',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -381,8 +402,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                                   TextButton(
                                     onPressed: _isSaving
                                         ? null
-                                        : () =>
-                                            setState(() => _expiryDate = null),
+                                        : () => setState(
+                                            () => _expiryDate = null,
+                                          ),
                                     child: Text(l10n.fieldClearExpiry),
                                   ),
                                 FilledButton.tonal(
@@ -426,8 +448,9 @@ class _ImportDocumentSheetState extends ConsumerState<ImportDocumentSheet> {
                                 const SizedBox(
                                   width: 18,
                                   height: 18,
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
                                 ),
                                 const SizedBox(width: 10),
                                 Flexible(
@@ -502,10 +525,7 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
             ),
             items: List.generate(12, (i) => i + 1)
                 .map(
-                  (m) => DropdownMenuItem(
-                    value: m,
-                    child: Text(months[m - 1]),
-                  ),
+                  (m) => DropdownMenuItem(value: m, child: Text(months[m - 1])),
                 )
                 .toList(),
             onChanged: (v) {

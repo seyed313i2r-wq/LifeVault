@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeCheck,
   Briefcase,
@@ -101,6 +101,43 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function useAnimatedModalClose(onClose: () => void) {
+  const [isClosing, setIsClosing] = useState(false);
+  const isClosingRef = useRef(false);
+  const closeActionRef = useRef<() => void>(onClose);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  const requestClose = useCallback((afterClose?: () => void) => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+    closeActionRef.current = afterClose ?? onCloseRef.current;
+    setIsClosing(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isClosing) return;
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 0
+      : 160;
+    const timer = window.setTimeout(() => closeActionRef.current(), delay);
+    return () => window.clearTimeout(timer);
+  }, [isClosing]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        requestClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [requestClose]);
+
+  return { isClosing, requestClose };
+}
+
 export function App() {
   const [gate, setGate] = useState<Gate>('loading');
   const [prefs, setPrefs] = useState<StartupUiPreferences>({
@@ -171,9 +208,6 @@ export function App() {
         e.preventDefault();
         setTab('library');
         setTimeout(() => searchInputRef.current?.focus(), 40);
-      } else if (e.key === 'Escape') {
-        setShowImport(false);
-        setDetailDocId(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -418,16 +452,16 @@ export function App() {
           <strong>{t.appTitle}</strong>
         </div>
 
-        <button className={`lv-nav-btn ${tab === 'dashboard' ? 'active' : ''}`} onClick={() => setTab('dashboard')}>
+        <button className={`lv-nav-btn ${tab === 'dashboard' ? 'active' : ''}`} aria-current={tab === 'dashboard' ? 'page' : undefined} onClick={() => setTab('dashboard')}>
           <LayoutDashboard size={18} /> {t.navDashboard}
         </button>
-        <button className={`lv-nav-btn ${tab === 'library' ? 'active' : ''}`} onClick={() => setTab('library')}>
+        <button className={`lv-nav-btn ${tab === 'library' ? 'active' : ''}`} aria-current={tab === 'library' ? 'page' : undefined} onClick={() => setTab('library')}>
           <FolderOpen size={18} /> {t.navLibrary}
         </button>
-        <button className={`lv-nav-btn ${tab === 'categories' ? 'active' : ''}`} onClick={() => setTab('categories')}>
+        <button className={`lv-nav-btn ${tab === 'categories' ? 'active' : ''}`} aria-current={tab === 'categories' ? 'page' : undefined} onClick={() => setTab('categories')}>
           <Grid size={18} /> {t.navCategories}
         </button>
-        <button className={`lv-nav-btn ${tab === 'settings' ? 'active' : ''}`} onClick={() => setTab('settings')}>
+        <button className={`lv-nav-btn ${tab === 'settings' ? 'active' : ''}`} aria-current={tab === 'settings' ? 'page' : undefined} onClick={() => setTab('settings')}>
           <Settings size={18} /> {t.navSettings}
         </button>
 
@@ -624,7 +658,7 @@ export function App() {
               return (
                 <button
                   key={cat.category_id}
-                  className="lv-card"
+                  className="lv-card lv-card-interactive"
                   style={{ textAlign: 'start', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 14 }}
                   onClick={() => {
                     setSelectedCategory(cat.category_id);
@@ -748,16 +782,16 @@ export function App() {
       </main>
 
       <nav className="lv-mobile-nav">
-        <button className={`lv-nav-btn ${tab === 'dashboard' ? 'active' : ''}`} onClick={() => setTab('dashboard')}>
+        <button className={`lv-nav-btn ${tab === 'dashboard' ? 'active' : ''}`} aria-label={t.navDashboard} aria-current={tab === 'dashboard' ? 'page' : undefined} onClick={() => setTab('dashboard')}>
           <LayoutDashboard size={18} />
         </button>
-        <button className={`lv-nav-btn ${tab === 'library' ? 'active' : ''}`} onClick={() => setTab('library')}>
+        <button className={`lv-nav-btn ${tab === 'library' ? 'active' : ''}`} aria-label={t.navLibrary} aria-current={tab === 'library' ? 'page' : undefined} onClick={() => setTab('library')}>
           <FolderOpen size={18} />
         </button>
-        <button className={`lv-nav-btn ${tab === 'categories' ? 'active' : ''}`} onClick={() => setTab('categories')}>
+        <button className={`lv-nav-btn ${tab === 'categories' ? 'active' : ''}`} aria-label={t.navCategories} aria-current={tab === 'categories' ? 'page' : undefined} onClick={() => setTab('categories')}>
           <Grid size={18} />
         </button>
-        <button className={`lv-nav-btn ${tab === 'settings' ? 'active' : ''}`} onClick={() => setTab('settings')}>
+        <button className={`lv-nav-btn ${tab === 'settings' ? 'active' : ''}`} aria-label={t.navSettings} aria-current={tab === 'settings' ? 'page' : undefined} onClick={() => setTab('settings')}>
           <Settings size={18} />
         </button>
       </nav>
@@ -804,7 +838,6 @@ export function App() {
             };
             setSnapshot(nextSnap);
             await withVaultLock(() => saveWebSnapshot(keys, nextSnap));
-            setShowImport(false);
           }}
         />
       )}
@@ -834,6 +867,7 @@ export function App() {
 
       {toast && (
         <div
+          className="lv-toast"
           style={{
             position: 'fixed',
             bottom: 24,
@@ -872,7 +906,21 @@ function DocumentCardItem({
 }) {
   const days = doc.expiry_date ? daysUntilIsoDate(doc.expiry_date.iso_date) : null;
   return (
-    <div className="lv-card" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 10 }} onClick={onOpen}>
+    <div
+      className="lv-card lv-card-interactive"
+      role="button"
+      tabIndex={0}
+      aria-label={doc.title}
+      style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onOpen();
+        }
+      }}
+    >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', minWidth: 0 }}>
           <div
@@ -1203,6 +1251,7 @@ function ImportModal({
   const [fileBytes, setFileBytes] = useState<Uint8Array | undefined>();
   const [err, setErr] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const { isClosing, requestClose } = useAnimatedModalClose(onClose);
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
@@ -1244,23 +1293,32 @@ function ImportModal({
         mimeType,
         fileBytes,
       });
+      requestClose();
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="lv-modal-backdrop" onClick={onClose}>
-      <form className="lv-modal" style={{ display: 'flex', flexDirection: 'column', gap: 12 }} onClick={(e) => e.stopPropagation()} onSubmit={submit}>
+    <div className={`lv-modal-backdrop${isClosing ? ' is-closing' : ''}`} onClick={() => requestClose()}>
+      <form
+        className={`lv-modal${isClosing ? ' is-closing' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.importModalTitle}
+        style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={submit}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ margin: 0 }}>{t.importModalTitle}</h3>
-          <button type="button" className="lv-pill" onClick={onClose}>
+          <button type="button" autoFocus className="lv-pill" onClick={() => requestClose()}>
             <X size={16} />
           </button>
         </div>
 
         <label
-          className="lv-card"
+          className="lv-card lv-card-interactive"
           style={{ textAlign: 'center', borderStyle: 'dashed', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
@@ -1276,7 +1334,7 @@ function ImportModal({
           <input
             type="file"
             accept=".pdf,image/jpeg,image/png,image/webp"
-            style={{ display: 'none' }}
+            className="lv-file-input"
             onChange={(e) => handleFile(e.target.files?.[0])}
           />
         </label>
@@ -1390,10 +1448,18 @@ function DetailModal({
   onDelete: () => Promise<void>;
 }) {
   const [verifyMsg, setVerifyMsg] = useState<string | null>(null);
+  const { isClosing, requestClose } = useAnimatedModalClose(onClose);
 
   return (
-    <div className="lv-modal-backdrop" onClick={onClose}>
-      <div className="lv-modal" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} onClick={(e) => e.stopPropagation()}>
+    <div className={`lv-modal-backdrop${isClosing ? ' is-closing' : ''}`} onClick={() => requestClose()}>
+      <div
+        className={`lv-modal${isClosing ? ' is-closing' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={doc.title}
+        style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h3 className="lv-bidi-plain" style={{ margin: 0 }}>{doc.title}</h3>
@@ -1401,7 +1467,7 @@ function DetailModal({
               {isPersian ? category.name_fa : category.name_en} • {doc.owner_label}
             </div>
           </div>
-          <button className="lv-pill" onClick={onClose}>
+          <button autoFocus className="lv-pill" onClick={() => requestClose()}>
             <X size={16} />
           </button>
         </div>
@@ -1447,7 +1513,9 @@ function DetailModal({
           style={{ color: 'var(--danger-fg)' }}
           onClick={() => {
             if (window.confirm(t.deleteConfirm)) {
-              onDelete();
+              requestClose(() => {
+                void onDelete();
+              });
             }
           }}
         >

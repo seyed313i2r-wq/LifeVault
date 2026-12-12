@@ -25,7 +25,9 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
   bool _verifying = false;
 
   Future<void> _verifyBlob(
-      AttachmentSummary attachment, AppLocalizations l10n) async {
+    AttachmentSummary attachment,
+    AppLocalizations l10n,
+  ) async {
     setState(() => _verifying = true);
     try {
       final bytes = await ref
@@ -44,6 +46,7 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
   Future<void> _confirmDelete(AppLocalizations l10n) async {
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: vaultOverlayAnimationStyle,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.detailDeleteConfirmTitle),
         content: Text(l10n.detailDeleteConfirmBody),
@@ -135,14 +138,15 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(doc.title,
-                            style: Theme.of(context).textTheme.titleLarge),
+                        Text(
+                          doc.title,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
                         const SizedBox(height: 4),
                         Text(
                           '${category.localizedName(isPersian: vaultState.isPersian)} • ${doc.ownerLabel}',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: scheme.onSurfaceVariant),
                         ),
                       ],
                     ),
@@ -164,8 +168,10 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
               ),
               const SizedBox(height: 18),
               if (doc.referenceNumber != null) ...[
-                Text(l10n.fieldReferenceNumber,
-                    style: Theme.of(context).textTheme.labelMedium),
+                Text(
+                  l10n.fieldReferenceNumber,
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
                 const SizedBox(height: 6),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -180,8 +186,10 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.fieldExpiryDate,
-                            style: Theme.of(context).textTheme.labelMedium),
+                        Text(
+                          l10n.fieldExpiryDate,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                         const SizedBox(height: 6),
                         Text(
                           '${JalaliCalendar.formatForLocale(doc.expiryDate!, displayCalendar: CalendarOrigin.jalali, isPersianLocale: vaultState.isPersian)}  •  ${JalaliCalendar.formatForLocale(doc.expiryDate!, displayCalendar: CalendarOrigin.gregorian, isPersianLocale: vaultState.isPersian)}',
@@ -198,10 +206,12 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                   spacing: 8,
                   runSpacing: 8,
                   children: doc.tags
-                      .map((t) => Chip(
-                            label: Text(t),
-                            visualDensity: VisualDensity.compact,
-                          ))
+                      .map(
+                        (t) => Chip(
+                          label: Text(t),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      )
                       .toList(),
                 ),
                 const SizedBox(height: 14),
@@ -213,8 +223,10 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.fieldNotes,
-                            style: Theme.of(context).textTheme.labelMedium),
+                        Text(
+                          l10n.fieldNotes,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                         const SizedBox(height: 6),
                         Text(doc.notes),
                       ],
@@ -230,8 +242,10 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.detailAttachmentLabel,
-                            style: Theme.of(context).textTheme.labelMedium),
+                        Text(
+                          l10n.detailAttachmentLabel,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                         const SizedBox(height: 8),
                         ...doc.attachments.map(
                           (att) => Column(
@@ -266,9 +280,7 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                                 const SizedBox(height: 8),
                                 Text(
                                   _verificationMessage!,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
+                                  style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(
                                         color: semantic.successFg,
                                         fontWeight: FontWeight.w600,
@@ -285,9 +297,7 @@ class _DocumentDetailSheetState extends ConsumerState<DocumentDetailSheet> {
                 const SizedBox(height: 18),
               ],
               OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: scheme.error,
-                ),
+                style: OutlinedButton.styleFrom(foregroundColor: scheme.error),
                 onPressed: () => _confirmDelete(l10n),
                 icon: const Icon(Icons.delete_outline_rounded),
                 label: Text(l10n.detailDeleteDocument),

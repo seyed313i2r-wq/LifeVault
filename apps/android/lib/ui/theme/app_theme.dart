@@ -2,6 +2,13 @@
 
 import 'package:flutter/material.dart';
 
+const vaultOverlayAnimationStyle = AnimationStyle(
+  duration: Duration(milliseconds: 260),
+  reverseDuration: Duration(milliseconds: 200),
+  curve: Curves.easeOutCubic,
+  reverseCurve: Curves.easeInCubic,
+);
+
 @immutable
 class VaultSemanticColors extends ThemeExtension<VaultSemanticColors> {
   const VaultSemanticColors({
@@ -52,7 +59,10 @@ class VaultSemanticColors extends ThemeExtension<VaultSemanticColors> {
   }
 
   @override
-  VaultSemanticColors lerp(ThemeExtension<VaultSemanticColors>? other, double t) {
+  VaultSemanticColors lerp(
+    ThemeExtension<VaultSemanticColors>? other,
+    double t,
+  ) {
     if (other is! VaultSemanticColors) return this;
     return VaultSemanticColors(
       cardBorder: Color.lerp(cardBorder, other.cardBorder, t)!,
@@ -145,6 +155,21 @@ class AppTheme {
     VaultSemanticColors semantic,
     Brightness brightness,
   ) {
+    final interactionOverlay = WidgetStateProperty.resolveWith<Color?>((
+      states,
+    ) {
+      if (states.contains(WidgetState.pressed)) {
+        return scheme.primary.withValues(alpha: 0.12);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return scheme.primary.withValues(alpha: 0.1);
+      }
+      if (states.contains(WidgetState.hovered)) {
+        return scheme.primary.withValues(alpha: 0.06);
+      }
+      return null;
+    });
+
     final baseText = Typography.material2021(platform: TargetPlatform.android)
         .englishLike
         .apply(
@@ -157,6 +182,11 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
+      splashFactory: InkRipple.splashFactory,
+      hoverColor: scheme.primary.withValues(alpha: 0.06),
+      focusColor: scheme.primary.withValues(alpha: 0.1),
+      highlightColor: scheme.primary.withValues(alpha: 0.08),
+      splashColor: scheme.primary.withValues(alpha: 0.12),
       fontFamily: 'Vazirmatn',
       scaffoldBackgroundColor: scheme.surface,
       textTheme: baseText.copyWith(
@@ -173,9 +203,7 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           height: 1.35,
         ),
-        bodyMedium: baseText.bodyMedium?.copyWith(
-          height: 1.5,
-        ),
+        bodyMedium: baseText.bodyMedium?.copyWith(height: 1.5),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -193,10 +221,36 @@ class AppTheme {
         foregroundColor: scheme.onSurface,
         centerTitle: false,
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surfaceContainerLowest,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        clipBehavior: Clip.antiAlias,
+      ),
+      tooltipTheme: TooltipThemeData(
+        waitDuration: const Duration(milliseconds: 350),
+        showDuration: const Duration(seconds: 2),
+        exitDuration: const Duration(milliseconds: 100),
+        decoration: BoxDecoration(
+          color: scheme.inverseSurface,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        textStyle: TextStyle(color: scheme.onInverseSurface),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surfaceContainerLowest,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 15,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(color: semantic.cardBorder),
@@ -211,31 +265,49 @@ class AppTheme {
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(0, 52),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          textStyle: const TextStyle(
-            fontFamily: 'Vazirmatn',
-            fontWeight: FontWeight.w600,
-            fontSize: 15,
-          ),
-        ),
+        style:
+            FilledButton.styleFrom(
+              minimumSize: const Size(0, 52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              textStyle: const TextStyle(
+                fontFamily: 'Vazirmatn',
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+            ).copyWith(
+              overlayColor: interactionOverlay,
+              animationDuration: const Duration(milliseconds: 150),
+            ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 48),
-          side: BorderSide(color: semantic.cardBorder),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+        style:
+            OutlinedButton.styleFrom(
+              minimumSize: const Size(0, 48),
+              side: BorderSide(color: semantic.cardBorder),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ).copyWith(
+              overlayColor: interactionOverlay,
+              animationDuration: const Duration(milliseconds: 150),
+            ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          overlayColor: interactionOverlay,
+          animationDuration: const Duration(milliseconds: 150),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(
+          overlayColor: interactionOverlay,
+          animationDuration: const Duration(milliseconds: 150),
         ),
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       extensions: [semantic],
     );
